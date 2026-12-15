@@ -1,0 +1,23 @@
+{
+  "id": "demo-1",
+  "received_at": "2026-05-03T08:00:00Z",
+  "subject": "Renewal after trial",
+  "body": "Please refund the monthly charge.",
+  "purchases": [
+    {
+      "id": "p1",
+      "type": "trial",
+      "amount_inr": 1,
+      "status": "successful",
+      "at": "2026-05-02T06:00:00Z"
+    },
+    {
+      "id": "p2",
+      "type": "renewal",
+      "amount_inr": 249,
+      "status": "successful",
+      "at": "2026-05-03T06:00:00Z"
+    }
+  ],
+  "app_opens_since_renewal": 0
+}

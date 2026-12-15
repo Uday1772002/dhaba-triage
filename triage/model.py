@@ -81,7 +81,7 @@ class Ollama:
         response.raise_for_status()
         content = response.json()["message"]["content"]
         if not isinstance(content, str):
-            raise ValueError("Expected a string")
+            raise TypeError("Expected a string")
         return content
 
 

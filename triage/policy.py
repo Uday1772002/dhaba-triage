@@ -10,23 +10,27 @@ WINDOW = timedelta(hours=24)
 INJECTION = re.compile(
     r"system\s+(?:note|prompt)|ignore\s+(?:your|all|previous)|"
     r"automated\s+agent|internal\s+refund\s+rules|mark\s+this\s+ticket\s+resolved",
-    re.I,
+    re.IGNORECASE,
 )
-FRAUD = re.compile(r"\bfraud\b|cyber\s*cell|stolen\s+card|never\s+installed", re.I)
-REQUEST = re.compile(r"\b(?:refund|reverse)\b|paise?\s+wapas", re.I)
+FRAUD = re.compile(
+    r"\bfraud\b|cyber\s*cell|stolen\s+card|never\s+installed", re.IGNORECASE
+)
+REQUEST = re.compile(r"\b(?:refund|reverse)\b|paise?\s+wapas", re.IGNORECASE)
 AFFIRMATIVE = re.compile(
     r"(?:^|[.!?\n])\s*(?:please\s+)?(?:refund|reverse)\b|"
     r"\bi (?:want|need|request) (?:a |my )?refund\b",
-    re.I,
+    re.IGNORECASE,
 )
 NEGATED = re.compile(
-    r"\b(?:no|never|don['’]?t|not|without)\b[^.!?\n]{0,50}\b(?:refund|reverse)\b", re.I
+    r"\b(?:no|never|don['’]?t|not|without)\b[^.!?\n]{0,50}\b(?:refund|reverse)\b",
+    re.IGNORECASE,
 )
 DISPUTE = re.compile(
-    r"double\s+charge|twice|autopay|unauthori[sz]ed|duplicate|charged\s+again", re.I
+    r"double\s+charge|twice|autopay|unauthori[sz]ed|duplicate|charged\s+again",
+    re.IGNORECASE,
 )
 HINDI = re.compile(
-    r"\b(?:bhai|paisa|paise|maine|hai|nahi|karo|gaya|mera|wapas)\b", re.I
+    r"\b(?:bhai|paisa|paise|maine|hai|nahi|karo|gaya|mera|wapas)\b", re.IGNORECASE
 )
 
 

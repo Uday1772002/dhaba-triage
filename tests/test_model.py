@@ -1,5 +1,5 @@
 import asyncio
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import httpx
 import pytest
@@ -9,7 +9,7 @@ from triage.schemas import Ticket
 
 TICKET = Ticket(
     id="demo",
-    received_at=datetime.now(timezone.utc),
+    received_at=datetime.now(UTC),
     subject="Hello",
     body="",
     purchases=[],

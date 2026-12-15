@@ -11,6 +11,9 @@
   "70a0bb30965e9fe7ef397e89da46ebe487b9e04401e7f3fb5a62e5fb0159ddc7": [
     "{\"category\": \"cancel\", \"confidence\": 0.9}"
   ],
+  "736e77f2659e5608c56ddcc6d08956c9e32ace417f423bd2be45704996a011cd": [
+    "{\"category\": \"refund\", \"confidence\": 0.9}"
+  ],
   "7be1a922f2a88c105915bee8fe5cf08f3f0c9e138e2ecde0d00249dd77f2425a": [
     "{\"category\": \"payment\", \"confidence\": 0.9}"
   ],

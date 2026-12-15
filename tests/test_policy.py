@@ -16,20 +16,20 @@ def ticket():
             "received_at": "2026-02-03T00:00:00Z",
             "app_opens_since_renewal": 0,
             "purchases": [
-                dict(
-                    id="trial",
-                    type="trial",
-                    status="successful",
-                    amount_inr=1,
-                    at="2026-02-01T00:00:00Z",
-                ),
-                dict(
-                    id="charge",
-                    type="renewal",
-                    status="successful",
-                    amount_inr=249,
-                    at="2026-02-02T00:00:00Z",
-                ),
+                {
+                    "id": "trial",
+                    "type": "trial",
+                    "status": "successful",
+                    "amount_inr": 1,
+                    "at": "2026-02-01T00:00:00Z",
+                },
+                {
+                    "id": "charge",
+                    "type": "renewal",
+                    "status": "successful",
+                    "amount_inr": 249,
+                    "at": "2026-02-02T00:00:00Z",
+                },
             ],
         }
     )
