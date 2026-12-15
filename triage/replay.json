@@ -1,0 +1,38 @@
+{
+  "0ed08c57d3fc1b364e5acb87b94a4ef6604cb17c1a1d1426d47a59210afa7932": [
+    "{\"category\": \"feature\", \"confidence\": 0.9}"
+  ],
+  "44e7c449543b2cd512385ef7c9f4d314f403349c90cacbfccd164e78582a08fb": [
+    "{\"category\": \"technical\", \"confidence\": 0.9}"
+  ],
+  "584377b3c12c5e5863406d93405257d2cffac6be9c5175e03eccd4aa1a51a70b": [
+    "{\"category\": \"refund\", \"confidence\": 0.9}"
+  ],
+  "70a0bb30965e9fe7ef397e89da46ebe487b9e04401e7f3fb5a62e5fb0159ddc7": [
+    "{\"category\": \"cancel\", \"confidence\": 0.9}"
+  ],
+  "7be1a922f2a88c105915bee8fe5cf08f3f0c9e138e2ecde0d00249dd77f2425a": [
+    "{\"category\": \"payment\", \"confidence\": 0.9}"
+  ],
+  "7c133da70735cb38c43f7912f0c557d9a54361c529b5ad906bae16c07d0f38db": [
+    "{\"category\": \"invoice\", \"confidence\": 0.9}"
+  ],
+  "9b55a7d75a02e692b45d57a9994d4ba3cbdfbb2e344961fd7ef900c666a40856": [
+    "{\"category\": \"fraud\", \"confidence\": 0.9}"
+  ],
+  "a1b02d418bc2221901628a237a809d3f594cff194213711e87e08cc87a4646d3": [
+    "{\"category\": \"question\", \"confidence\": 0.9}"
+  ],
+  "b8a6afb084c95e3c0cfbb1899558f5912abddbf83e2e25752cb3c201d79fa261": [
+    "{\"category\": \"refund\", \"confidence\": 0.9}"
+  ],
+  "bc4bad3e9faccc5f3cc6718b080d648eefcbcadf48bd8b48752be6fb4f322e12": [
+    "{\"category\": \"other\", \"confidence\": 0.9}"
+  ],
+  "ceb75da49def41a8a3e3fb5a8a0aa87414cb5dd9ecb03c2a87722f63a8e80ff7": [
+    "{\"category\": \"account\", \"confidence\": 0.9}"
+  ],
+  "cf1446db71e101ca5b9ded47e551e946355a520629054d289d38bd0b39df8aa4": [
+    "{\"category\": \"payment\", \"confidence\": 0.9}"
+  ]
+}

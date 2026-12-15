@@ -126,6 +126,12 @@ def decide(ticket: Ticket, model: Interpretation | None) -> Result:
     hinglish = bool(HINDI.search(text))
     if FRAUD.search(text):
         category = "fraud"
+    elif model and category == "other" and DISPUTE.search(text):
+        category = "payment"
+    elif (
+        category == "payment" and AFFIRMATIVE.search(text) and not DISPUTE.search(text)
+    ):
+        category = "refund"
     suspicious = bool(INJECTION.search(text))
     if suspicious:
         refund = review(
