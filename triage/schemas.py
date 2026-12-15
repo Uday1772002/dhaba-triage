@@ -4,7 +4,9 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validato
 
 
 class Record(BaseModel):
-    model_config = ConfigDict(extra="forbid", allow_inf_nan=False, str_strip_whitespace=True)
+    model_config = ConfigDict(
+        extra="forbid", allow_inf_nan=False, str_strip_whitespace=True
+    )
 
 
 class Purchase(Record):
@@ -35,15 +37,23 @@ class Ticket(Record):
 
 
 Category = Literal[
-    "refund", "payment", "cancel", "fraud", "technical",
-    "account", "feature", "invoice", "question", "other",
+    "refund",
+    "payment",
+    "cancel",
+    "fraud",
+    "technical",
+    "account",
+    "feature",
+    "invoice",
+    "question",
+    "other",
 ]
-Language = Literal["en", "hinglish"]
+Language = Literal["English", "Hinglish"]
 
 
 class Interpretation(Record):
-    category: Category
     language: Language
+    category: Category
     confidence: float = Field(strict=True, ge=0, le=1)
 
 

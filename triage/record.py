@@ -1,4 +1,5 @@
 """Capture only validated model responses. Abort rather than save unsafe raw text."""
+
 import argparse
 import asyncio
 import json

@@ -7,17 +7,29 @@ import pytest
 from triage.model import classify
 from triage.schemas import Ticket
 
-TICKET = Ticket(id="demo", received_at=datetime.now(timezone.utc), subject="Hello",
-                body="", purchases=[], app_opens_since_renewal=0)
-GOOD = '{"category":"payment","language":"en","confidence":0.9}'
+TICKET = Ticket(
+    id="demo",
+    received_at=datetime.now(timezone.utc),
+    subject="Hello",
+    body="",
+    purchases=[],
+    app_opens_since_renewal=0,
+)
+GOOD = '{"category":"payment","language":"English","confidence":0.9}'
 
 
-@pytest.mark.parametrize("invalid", [
-    "Sure, here is my answer", '{"category":',
-    GOOD.replace("payment", "made_up"), GOOD.replace("0.9", "1.1"),
-    GOOD.replace("0.9", '"0.9"'), GOOD.replace("0.9", "NaN"),
-    GOOD.replace("}", ', "refund": 249}'),
-])
+@pytest.mark.parametrize(
+    "invalid",
+    [
+        "Sure, here is my answer",
+        '{"category":',
+        GOOD.replace("payment", "made_up"),
+        GOOD.replace("0.9", "1.1"),
+        GOOD.replace("0.9", '"0.9"'),
+        GOOD.replace("0.9", "NaN"),
+        GOOD.replace("}", ', "refund": 249}'),
+    ],
+)
 def test_invalid_response_is_retried_once(invalid):
     calls = []
 
