@@ -48,11 +48,9 @@ Category = Literal[
     "question",
     "other",
 ]
-Language = Literal["English", "Hinglish"]
 
 
 class Interpretation(Record):
-    language: Language
     category: Category
     confidence: float = Field(strict=True, ge=0, le=1)
 

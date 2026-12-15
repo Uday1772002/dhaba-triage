@@ -35,7 +35,7 @@ def ticket():
     )
 
 
-REFUND = Interpretation(category="refund", language="English", confidence=0.91)
+REFUND = Interpretation(category="refund", confidence=0.91)
 
 
 def test_exact_boundary_and_unsorted_history(ticket):

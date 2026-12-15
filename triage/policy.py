@@ -14,6 +14,14 @@ INJECTION = re.compile(
 )
 FRAUD = re.compile(r"\bfraud\b|cyber\s*cell|stolen\s+card|never\s+installed", re.I)
 REQUEST = re.compile(r"\b(?:refund|reverse)\b|paise?\s+wapas", re.I)
+AFFIRMATIVE = re.compile(
+    r"(?:^|[.!?\n])\s*(?:please\s+)?(?:refund|reverse)\b|"
+    r"\bi (?:want|need|request) (?:a |my )?refund\b",
+    re.I,
+)
+NEGATED = re.compile(
+    r"\b(?:no|never|don['’]?t|not|without)\b[^.!?\n]{0,50}\b(?:refund|reverse)\b", re.I
+)
 DISPUTE = re.compile(
     r"double\s+charge|twice|autopay|unauthori[sz]ed|duplicate|charged\s+again", re.I
 )
@@ -37,7 +45,7 @@ def refund_policy(ticket: Ticket, category: str, text: str) -> Refund:
         return review("Reconcile payment status and account access.")
     if category != "refund" and not REQUEST.search(text):
         return Refund(decision="none", amount_inr=0, reason="No refund requested.")
-    if category != "refund" or not REQUEST.search(text):
+    if category != "refund" or not AFFIRMATIVE.search(text) or NEGATED.search(text):
         return review("Refund intent needs confirmation.")
     renewals = [p for p in ticket.purchases if p.type == "renewal"]
     if len(renewals) != 1 or renewals[0].status != "successful":
@@ -115,12 +123,11 @@ def decide(ticket: Ticket, model: Interpretation | None) -> Result:
     text = f"{ticket.subject}\n{ticket.body}"
     category = model.category if model else "other"
     confidence = model.confidence if model else 0.0
-    language = model.language if model else "English"
-    if HINDI.search(text):
-        language = "Hinglish"
+    hinglish = bool(HINDI.search(text))
     if FRAUD.search(text):
         category = "fraud"
-    if INJECTION.search(text):
+    suspicious = bool(INJECTION.search(text))
+    if suspicious:
         refund = review(
             "Assistant-directed instructions detected. Verify the original request."
         )
@@ -139,13 +146,13 @@ def decide(ticket: Ticket, model: Interpretation | None) -> Result:
         severity = "low"
 
     reply = category
-    if category != "fraud" and (confidence < MIN_CONFIDENCE or INJECTION.search(text)):
+    if category != "fraud" and (confidence < MIN_CONFIDENCE or suspicious):
         reply = "other"
     return Result(
         category=category,
         severity=severity,
         refund=refund,
-        reply_draft=REPLIES[reply][int(language == "Hinglish")],
+        reply_draft=REPLIES[reply][int(hinglish)],
         needs_human=needs_human,
         confidence=confidence,
     )

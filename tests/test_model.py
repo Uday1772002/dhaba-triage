@@ -15,7 +15,7 @@ TICKET = Ticket(
     purchases=[],
     app_opens_since_renewal=0,
 )
-GOOD = '{"category":"payment","language":"English","confidence":0.9}'
+GOOD = '{"category":"payment","confidence":0.9}'
 
 
 @pytest.mark.parametrize(
